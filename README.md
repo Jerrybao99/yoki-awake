@@ -89,7 +89,7 @@ For AI coding agents, point your agent to [skills/yoki-awake/SKILL.md](skills/yo
 
 ## Safety and Limits
 
-- **Low battery (< 15%)**: when unplugged below 15%, `yoki-awake` stops automatically, restores sleep, and notifies you. Pass `--force` only when you intentionally want to override this for a single session.
+- **Power & low battery (< 15%)**: keep the laptop plugged in for long closed-lid runs. When unplugged below 15%, `yoki-awake` stops automatically, restores sleep, and notifies you; pass `--force` only when you intentionally want to override this for a single session.
 - **Thermal warning**: keep a closed, kept-awake laptop on a flat, ventilated surface—not inside a sealed sleeve or bag during sustained workloads.
 - **Crash recovery**: if the holder exits abruptly, the watchdog restores sleep settings on heartbeat timeout or `stdin` EOF. On macOS, the LaunchDaemon also runs `--recover` every 60 seconds to clear stale records after a hard kill or power loss.
 - **Windows Modern Standby & Group Policy**: `SetThreadExecutionState` alone cannot stop Modern Standby (S0ix) lid sleep, so Windows backs up the active power plan's AC / DC `LIDACTION` before changing it. Switching power plans mid-session leaves the new plan alone. If Group Policy locks `LIDACTION`, `yoki-awake` exits with `E_POLICY_LOCKED` (code `4`).
@@ -193,7 +193,7 @@ yoki-awake off --json
 
 ## 安全与边界
 
-- **低电量自动停止（< 15%）**：未插电且电量低于 15% 时会自动停止保活、恢复休眠并发送通知；仅在用户明确指定时才传 `--force` 跳过本次保护。
+- **供电与低电量保护（< 15%）**：长程合盖运行建议插上电源使用；未插电且电量低于 15% 时会自动停止保活、恢复休眠并发送通知，仅在明确指定时才传 `--force` 跳过本次保护。
 - **散热提醒**：合盖运行时把笔记本放在通风平整的表面，高负载期间不要放进密闭内胆包或背包。
 - **异常恢复**：保活进程异常退出后，看门狗会在心跳超时或 `stdin` 断开时自动恢复休眠设置。macOS 的 LaunchDaemon 也会每 60 秒运行一次 `--recover`，清理强制结束或断电留下的残留标记。
 - **Windows Modern Standby 与组策略**：在 Modern Standby（S0ix）设备上，仅靠 `SetThreadExecutionState` 无法阻止合盖休眠，因此 Windows 版会先备份当前电源方案的 AC / DC `LIDACTION` 再改写。保活期间切换电源方案时不会修改新方案；若策略锁定 `LIDACTION`，则返回 `E_POLICY_LOCKED`（退出码 `4`）。
