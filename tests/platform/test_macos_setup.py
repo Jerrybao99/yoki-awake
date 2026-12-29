@@ -367,7 +367,13 @@ def test_uninstall_script_missing_meta_recovers_and_busy_lock_aborts(tmp_path: P
     (tmp_path / "no_line").unlink()
 
     # 4. Missing metadata/watchdog with stale owned=true -> lock held, restores 0 & cleans up
-    r_ok = subprocess.run(["/bin/sh", "-c", script], capture_output=True, check=False)
+    fake_bin = tmp_path / "bin"
+    fake_bin.mkdir()
+    fake_launchctl = fake_bin / "launchctl"
+    fake_launchctl.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    fake_launchctl.chmod(fake_launchctl.stat().st_mode | stat.S_IXUSR)
+    run_env = {**os.environ, "PATH": f"{fake_bin}{os.pathsep}{os.environ.get('PATH', '')}"}
+    r_ok = subprocess.run(["/bin/sh", "-c", script], env=run_env, capture_output=True, check=False)
     assert r_ok.returncode == 0
     assert (tmp_path / "lock_was_held").exists()
     assert not (tmp_path / "lock_was_free").exists()

@@ -44,15 +44,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.9"
 
       - name: Check Python 3.9 syntax for macOS watchdog
-        run: python -m py_compile src/yoki_awake/platform/macos_watchdog.py
+        run: uv run --no-project --python 3.9 python -m py_compile src/yoki_awake/platform/macos_watchdog.py
 
       - name: Run macOS watchdog self-test under Python 3.9
-        run: python -I src/yoki_awake/platform/macos_watchdog.py --self-test
+        run: uv run --no-project --python 3.9 python -I src/yoki_awake/platform/macos_watchdog.py --self-test
 
   macos-native:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
