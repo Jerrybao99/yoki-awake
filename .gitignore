@@ -1,0 +1,64 @@
+# OS files
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.trash/
+Thumbs.db
+Desktop.ini
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+secrets/
+
+# Python / uv / packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Editors & local scratch
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+tmp/
+temp/
+
+# Local runtime state & logs
+*.log
+logs/
+session.lock
+tray.lock
+session.json
+last_stop.json
+ownership.lock
+ownership.json
+preferences.json
+preferences.lock
+stop.*
+
+# Local AI / agent session caches
+.claude/settings.local.json
+.cursor/

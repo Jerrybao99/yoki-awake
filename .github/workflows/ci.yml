@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+          - windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync --extra dev
+
+      - name: Byte-compile check
+        run: uv run python -m compileall -q src tests
+
+      - name: Lint with ruff
+        run: uv run ruff check src tests
+
+      - name: Run test suite
+        run: uv run pytest -v
+
+  macos-watchdog-py39:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      - name: Check Python 3.9 syntax for macOS watchdog
+        run: python -m py_compile src/yoki_awake/platform/macos_watchdog.py
+
+      - name: Run macOS watchdog self-test under Python 3.9
+        run: python -I src/yoki_awake/platform/macos_watchdog.py --self-test

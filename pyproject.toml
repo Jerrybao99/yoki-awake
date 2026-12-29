@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yoki-awake"
+version = "0.1.0"
+description = "Minimal cross-platform laptop lid-close sleep guard for long-running local tasks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-MITNC-1.1"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "pyobjc-framework-Cocoa; sys_platform == 'darwin'",
+    "pystray; sys_platform == 'win32'",
+    "Pillow; sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://github.com/Jerrybao99/yoki-awake"
+Repository = "https://github.com/Jerrybao99/yoki-awake"
+Issues = "https://github.com/Jerrybao99/yoki-awake/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "Pillow>=10.0",
+]
+
+[project.scripts]
+yoki-awake = "yoki_awake.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yoki_awake"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
